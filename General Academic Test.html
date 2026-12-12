@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>General Academic Test</title>
+<meta name="claude:search" content="A general academic test with a short version (40 questions) and a long version (100 questions), each timed per question with a simple, clean white design. It has four sections (Science & Technology, Math, Social Studies, Language Arts) with five topics each and five multiple-choice questions per topic. Answer order is shuffled every time. It shows an overall score out of 100 and a score out of 25 for each section.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#fff;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:#202122;font:15px/1.6 Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:normal 1.9em Arial,Helvetica,sans-serif;border-bottom:1px solid #a2a9b1;margin:0 0 .5em;padding-bottom:.2em}
+h2{font:normal 1.35em Arial,Helvetica,sans-serif;border-bottom:1px solid #a2a9b1;margin:1em 0 .5em}
+.box{background:#f8f9fa;border:1px solid #a2a9b1;padding:10px 14px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;background:#f8f9fa;color:#202122;border:1px solid #a2a9b1;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eaecf0}
+.opt.sel{background:#eaf3ff;border-color:#0645ad}
+.btn{background:#f8f9fa;color:#0645ad;border:1px solid #a2a9b1;padding:8px 18px;font:inherit;cursor:pointer;margin-top:8px}
+.btn:disabled{color:#999;cursor:default}
+.meta{color:#54595d;font-size:.85em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}
+th{background:#eaecf0}
+.score{font-size:2.4em;font-family:Arial,Helvetica,sans-serif}
+details{border:1px solid #a2a9b1;background:#f8f9fa;margin:6px 0}summary{padding:10px 14px;cursor:pointer;font-weight:bold;display:flex;justify-content:space-between}.row{display:flex;justify-content:space-between;padding:7px 14px;border-top:1px solid #a2a9b1;background:#fff}.ok{color:#14866d}.no{color:#d33}.cd{min-height:1.6em;color:#d33;font-weight:bold;font-size:1.4em}
+.rev{margin:10px 0;font-size:.95em}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Each line: Topic|Question|Correct answer|5 wrong answers
+const S={
+"Science & Technology":`
+Biology|Which molecule stores genetic information in most living things?|DNA|RNA|ATP|Glucose|Cholesterol|Hemoglobin
+Biology|What process do plants use to make food from sunlight?|Photosynthesis|Cellular respiration|Fermentation|Transpiration|Osmosis|Digestion
+Biology|Which organ filters the blood and produces urine?|Kidney|Liver|Bladder|Spleen|Pancreas|Ureter
+Biology|Which cell structure is the main site of ATP production?|Mitochondrion|Ribosome|Golgi apparatus|Chloroplast|Lysosome|Nucleus
+Biology|Mushrooms belong to which kingdom?|Fungi|Plantae|Animalia|Protista|Bacteria|Archaea
+Chemistry|What is the pH of a neutral solution at 25°C?|7|6|8|0|1|14
+Chemistry|What is the chemical formula for table salt?|NaCl|KCl|NaOH|CaCl2|Na2SO4|NaHCO3
+Chemistry|Which type of bond involves sharing pairs of electrons?|Covalent|Ionic|Metallic|Hydrogen|Van der Waals|Electrostatic
+Chemistry|Which of these is a noble gas?|Argon|Nitrogen|Oxygen|Chlorine|Hydrogen|Fluorine
+Chemistry|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon|Nitrogen|Iron
+Physics|What is the SI unit of force?|Newton|Joule|Watt|Pascal|Dyne|Kilogram
+Physics|“An object stays at rest or in constant motion unless a net force acts on it” is which law?|Newton’s first law|Newton’s second law|Newton’s third law|Law of gravitation|Conservation of energy|Hooke’s law
+Physics|What is the approximate acceleration due to gravity at Earth’s surface?|9.8 m/s²|9.8 m/s|8.9 m/s²|19.6 m/s²|6.7 m/s²|1.6 m/s²
+Physics|Sound travels through air as what type of wave?|Longitudinal|Transverse|Electromagnetic|Torsional|Radio|Surface
+Physics|What is the energy of motion called?|Kinetic energy|Potential energy|Thermal energy|Chemical energy|Elastic energy|Nuclear energy
+Computer Science|What does CPU stand for?|Central Processing Unit|Central Program Utility|Computer Processing Unit|Core Processing Unit|Central Processor Utility|Control Processing Unit
+Computer Science|What is the binary number 1010 in decimal?|10|12|8|6|14|1010
+Computer Science|Which data structure works on a last-in, first-out basis?|Stack|Queue|Array|Tree|Heap|Linked list
+Computer Science|What does HTTP stand for?|Hypertext Transfer Protocol|Hypertext Transmission Process|High Transfer Text Protocol|Hyperlink Transfer Protocol|Hypertext Transport Program|Host Transfer Protocol
+Computer Science|Which device keeps data stored even when the power is off?|Solid-state drive|RAM|CPU cache|Processor registers|Graphics card|Motherboard
+Engineering|Which simple machine is a ramp?|Inclined plane|Wedge|Lever|Pulley|Screw|Wheel and axle
+Engineering|Which material is most commonly used to reinforce concrete?|Steel|Aluminum|Copper|Cast iron|Titanium|Brass
+Engineering|What is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Watt|Farad|Henry
+Engineering|Why are triangles used in bridge trusses?|They hold their shape under load|They weigh less than any other shape|They are cheaper to weld|They resist corrosion|They absorb vibration|They stretch under tension
+Engineering|In a lever, what is the fulcrum?|The pivot point|The force applied|The object being moved|The longer arm|The friction point|The stored energy
+`,
+"Math":`
+Arithmetic|What is 12 × 15?|180|170|160|190|182|150
+Arithmetic|What is 3/4 + 1/8?|7/8|4/12|1|5/8|9/8|3/32
+Arithmetic|What is 0.4 × 0.5?|0.2|2|0.02|0.9|0.45|20
+Arithmetic|What is 144 ÷ 9?|16|14|18|15|17|12
+Arithmetic|What is 18% of 250?|45|40|54|36|48|4.5
+Algebra|Solve for x: 2x − 5 = 11|8|3|6|7|16|13
+Algebra|Expand (x + 3)(x − 2).|x² + x − 6|x² − x − 6|x² + 5x − 6|x² + x + 6|x² − 6|x² + 5x + 6
+Algebra|What is the slope of the line y = −3x + 4?|−3|4|3|−4|1/3|−1/3
+Algebra|What are the solutions of x² − 9 = 0?|x = ±3|x = 3|x = 9|x = ±9|x = −3|x = 0 and 3
+Algebra|If f(x) = 2x² + 1, what is f(3)?|19|37|13|18|21|7
+Geometry|What is the area of a triangle with base 10 and height 6?|30|60|16|20|48|36
+Geometry|A right triangle has legs 6 and 8. What is the hypotenuse?|10|14|12|48|100|9
+Geometry|What is the circumference of a circle with diameter 10?|10π|5π|25π|20π|100π|10
+Geometry|What is the volume of a cube with side length 4?|64|16|48|96|12|256
+Geometry|A triangle has angles of 50° and 60°. What is the third angle?|70°|80°|110°|130°|60°|90°
+Basic Trigonometry|What is sin 30°?|1/2|√3/2|√2/2|1|0|1/3
+Basic Trigonometry|What is cos 0°?|1|0|−1|1/2|√2/2|Undefined
+Basic Trigonometry|In a right triangle, sin θ equals which ratio?|Opposite / hypotenuse|Adjacent / hypotenuse|Opposite / adjacent|Hypotenuse / opposite|Adjacent / opposite|Hypotenuse / adjacent
+Basic Trigonometry|What is tan 45°?|1|0|√3|1/2|√3/3|Undefined
+Basic Trigonometry|How many degrees is π radians?|180°|90°|360°|270°|57.3°|3.14°
+Statistics|What is the mean of 4, 8, 6, 10, 12?|8|6|10|7|9|40
+Statistics|What is the mode of 1, 4, 4, 5, 9, 9, 9, 12?|9|4|5|7|6.6|12
+Statistics|What is the probability of rolling a 4 on a fair six-sided die?|1/6|1/4|1/3|4/6|1/2|1/12
+Statistics|What is the probability of getting two heads in two fair coin flips?|1/4|1/2|1/3|3/4|1/8|1/6
+Statistics|What is the range of 7, 15, 3, 22, 10?|19|22|15|12|10|11.4
+`,
+"Social Studies":`
+Geography|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Brisbane|Wellington
+Geography|Which river carries the most water in the world?|Amazon|Nile|Mississippi|Yangtze|Congo|Ganges
+Geography|Which country is the largest by area?|Russia|Canada|China|United States|Brazil|India
+Geography|Which is the largest hot desert in the world?|Sahara|Gobi|Arabian|Kalahari|Atacama|Thar
+Geography|Which strait separates Spain from Morocco?|Strait of Gibraltar|Bosphorus|Strait of Hormuz|Strait of Dover|Strait of Malacca|Bering Strait
+World History|Which civilization built Machu Picchu?|Inca|Maya|Aztec|Olmec|Toltec|Nazca
+World History|In what year did the French Revolution begin?|1789|1776|1799|1815|1804|1848
+World History|Who founded the Mongol Empire?|Genghis Khan|Kublai Khan|Attila|Tamerlane|Ögedei Khan|Saladin
+World History|The Renaissance began in which country?|Italy|France|Greece|Spain|Germany|England
+World History|Which event started World War II in Europe in 1939?|Germany’s invasion of Poland|Attack on Pearl Harbor|Fall of France|Germany’s invasion of Czechoslovakia|Soviet invasion of Finland|Annexation of Austria
+American History|In what year was the Declaration of Independence adopted?|1776|1775|1783|1789|1787|1781
+American History|Who was the principal author of the Declaration of Independence?|Thomas Jefferson|Benjamin Franklin|John Adams|George Washington|Alexander Hamilton|James Madison
+American History|In what year did the U.S. Civil War end?|1865|1861|1863|1867|1877|1860
+American History|Which president issued the Emancipation Proclamation?|Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan|Thomas Jefferson|Theodore Roosevelt
+American History|From which country did the U.S. buy the Louisiana Territory in 1803?|France|Spain|Britain|Mexico|Russia|Netherlands
+Government|How many senators does each U.S. state have?|2|1|3|4|6|100
+Government|Which branch of the U.S. government interprets laws?|Judicial|Legislative|Executive|Federal|Administrative|Regulatory
+Government|Which document is the supreme law of the United States?|The Constitution|The Declaration of Independence|The Bill of Rights|Articles of Confederation|The Federalist Papers|The Magna Carta
+Government|Who has the power to veto a bill passed by Congress?|The President|The Vice President|The Speaker of the House|The Chief Justice|Senate Majority Leader|Secretary of State
+Government|How many justices sit on the U.S. Supreme Court?|9|7|8|11|12|13
+Civics|Which amendment protects freedom of speech?|First|Second|Fourth|Fifth|Tenth|Fourteenth
+Civics|What is the minimum voting age in U.S. federal elections?|18|16|21|17|19|25
+Civics|Which of these is a legal duty of U.S. citizens?|Serving on a jury when called|Voting in every election|Joining a political party|Running for local office|Attending public meetings|Registering with a party
+Civics|Which amendment protects the right to remain silent?|Fifth|First|Fourth|Sixth|Eighth|Fourteenth
+Civics|How many electoral votes are needed to win the presidency?|270|218|269|300|435|538
+`,
+"Language Arts":`
+Spelling|Which spelling is correct?|Necessary|Neccessary|Necesary|Neccesary|Necessery|Necesarry
+Spelling|Which spelling is correct?|Accommodate|Accomodate|Acommodate|Acommodete|Accomodete|Accommadate
+Spelling|Which spelling is correct?|Separate|Seperate|Separete|Seperete|Separat|Sepparate
+Spelling|Which spelling is correct?|Definitely|Definately|Definitly|Defanitely|Definetely|Definatly
+Spelling|Which spelling is correct?|Embarrass|Embarass|Embarrase|Embarras|Embaress|Emmbarass
+Grammar|Choose the correct verb: “Neither of the boys ___ ready.”|is|are|were|be|been|have been
+Grammar|Choose the correct pronoun: “The prize was awarded to Sam and ___.”|me|I|myself|my|mine|we
+Grammar|Choose the correct word: “___ going to the store.”|They’re|Their|There|Theyre|Thier|They’r
+Grammar|Choose the correct word: “___ did you invite to the party?”|Whom|Who|Whose|Who’s|Whomever|Whoever
+Grammar|Identify the verb in: “The dog quickly ran home.”|ran|quickly|dog|home|The|quickly ran
+Vocabulary|Which word is closest in meaning to “meticulous”?|Thorough|Hasty|Rigid|Stubborn|Frugal|Elaborate
+Vocabulary|What does “ubiquitous” mean?|Found everywhere|Extremely rare|Deeply hidden|Very old|Highly poisonous|Easily broken
+Vocabulary|What does “eloquent” mean?|Expressing ideas fluently and persuasively|Speaking very loudly|Dressing elegantly|Remaining silent|Talking too much|Being highly educated
+Vocabulary|Which word is closest in meaning to “candid”?|Honest|Cheerful|Secretive|Polite|Naïve|Careless
+Vocabulary|What does “pragmatic” mean?|Practical|Idealistic|Dogmatic|Pessimistic|Theoretical|Emotional
+Reading Comprehension|“Maya packed an umbrella, a raincoat, and boots, though the sky was clear.” What can you infer?|She thought the weather might turn rainy|She was going swimming|She was afraid of the sun|She had no other clothes|She disliked clear skies|She was moving away
+Reading Comprehension|“The library was silent except for the soft turning of pages and a ticking clock.” The mood is best described as:|Calm|Tense|Gloomy|Chaotic|Eager|Mysterious
+Reading Comprehension|“Despite months of training, Leo missed the finish by one second. He smiled, shook the winner’s hand, and began planning next year’s race.” Which trait best describes Leo?|Resilient|Indifferent|Competitive|Arrogant|Careless|Jealous
+Reading Comprehension|“Bees pollinate flowers while collecting nectar. Without bees, many crops would produce less food.” What is the main idea?|Bees are important to food production|Bees make honey|Flowers need nectar|Crops grow without help|Nectar is valuable|Farmers depend on flowers
+Reading Comprehension|A passage lists the steps for changing a bike tire. What is the author’s main purpose?|To instruct|To entertain|To persuade|To describe a person|To tell a story|To compare two things
+Literature|Who wrote Romeo and Juliet?|William Shakespeare|Christopher Marlowe|Charles Dickens|Geoffrey Chaucer|John Milton|Ben Jonson
+Literature|Who wrote To Kill a Mockingbird?|Harper Lee|Truman Capote|Mark Twain|F. Scott Fitzgerald|John Steinbeck|Toni Morrison
+Literature|Who narrates The Great Gatsby?|Nick Carraway|Jay Gatsby|Tom Buchanan|George Wilson|Meyer Wolfsheim|Daisy Buchanan
+Literature|Who is the hero of Homer’s Odyssey?|Odysseus|Achilles|Hector|Aeneas|Perseus|Jason
+Literature|Who wrote Moby-Dick?|Herman Melville|Nathaniel Hawthorne|Mark Twain|Edgar Allan Poe|Jack London|Walt Whitman
+`};
+const NAMES=Object.keys(S);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById("app");
+const LIMIT=120;
+let qs,i,picks,timedOut,timer,mode,N;
+
+function start(m){
+  mode=m;qs=[];i=0;picks=[];timedOut=[];
+  NAMES.forEach(n=>{
+    const items=S[n].trim().split("\n").map(l=>{const p=l.split("|");return{sec:n,sub:p[0],q:p[1],a:p[2],opts:shuffle(p.slice(2))}});
+    if(m==="short"){
+      const by={};items.forEach(x=>(by[x.sub]=by[x.sub]||[]).push(x));
+      Object.values(by).forEach(g=>qs.push(...shuffle(g).slice(0,2)));
+    }else qs.push(...items);
+  });
+  qs=shuffle(qs);N=qs.length;show();
+}
+function intro(){
+  clearInterval(timer);
+  app.innerHTML=`<h1>General Academic Test</h1>
+  <div class="box">Choose a test. Each has four sections: Science &amp; Technology, Math, Social Studies, and Language Arts. Every question is multiple choice with six answers and only one is correct. Questions and answers are shuffled each time.<br><br>You have 2 minutes per question. A question left unanswered when time runs out is marked wrong.</div>
+  <button class="opt" id="short"><b>Short test</b><br>40 questions: 10 per section, 2 per topic</button>
+  <button class="opt" id="long"><b>Long test</b><br>100 questions: 25 per section, 5 per topic</button>`;
+  document.getElementById("short").onclick=()=>start("short");
+  document.getElementById("long").onclick=()=>start("long");
+}
+function advance(){i++;i<N?show():results()}
+function show(){
+  clearInterval(timer);
+  const q=qs[i];
+  app.innerHTML=`<h1>General Academic Test</h1>
+  <p class="meta">Question ${i+1} of ${N}</p>
+  <div class="cd" id="cd"></div>
+  <h2>${q.sec} – ${q.sub}</h2>
+  <div class="box"><b>${q.q}</b></div>
+  <div id="opts"></div>
+  <button class="btn" id="next" disabled>${i===N-1?"Finish":"Next"}</button>`;
+  const box=document.getElementById("opts"),next=document.getElementById("next"),cd=document.getElementById("cd");
+  q.opts.forEach((o,k)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=String.fromCharCode(65+k)+". "+o;
+    b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");picks[i]=o;next.disabled=false};
+    box.appendChild(b);
+  });
+  next.onclick=()=>{clearInterval(timer);advance()};
+  const end=Date.now()+LIMIT*1000;
+  timer=setInterval(()=>{
+    const r=end-Date.now();
+    if(r<=0){clearInterval(timer);if(picks[i]===undefined)timedOut[i]=true;advance();return}
+    if(r<=5000)cd.textContent=Math.ceil(r/1000);
+  },200);
+  window.scrollTo(0,0);
+}
+function results(){
+  clearInterval(timer);
+  const per=mode==="short"?10:25,tp=mode==="short"?2:5;
+  const sub={},ss={};
+  NAMES.forEach(n=>{sub[n]=0;ss[n]={};S[n].trim().split("\n").forEach(l=>{ss[n][l.split("|")[0]]=0})});
+  let total=0;
+  qs.forEach((q,k)=>{if(picks[k]===q.a){total++;sub[q.sec]++;ss[q.sec][q.sub]++}});
+  const wrong=qs.map((q,k)=>[q,k]).filter(([q,k])=>picks[k]!==q.a);
+  app.innerHTML=`<h1>Results</h1>
+  <p class="meta">${mode==="short"?"Short test":"Long test"}</p>
+  <div class="box"><div class="score">${total}/${N}</div><div class="meta">Overall score</div></div>
+  <h2>Section scores</h2>
+  <p class="meta">Tap a section to see its topic scores.</p>
+  ${NAMES.map(n=>`<details><summary><span>▾ ${n}</span><span>${sub[n]}/${per}</span></summary>${Object.keys(ss[n]).map(t=>`<div class="row"><span>${t}</span><span>${ss[n][t]}/${tp}</span></div>`).join("")}</details>`).join("")}
+  <h2>Missed questions (${wrong.length})</h2>
+  ${wrong.length?wrong.map(([q,k])=>`<div class="rev"><span class="meta">${q.sec} – ${q.sub}</span><br><b>${q.q}</b><br>${timedOut[k]?'<span class="no">Out of time</span>':'<span class="no">Your answer: '+picks[k]+'</span>'}<br><span class="ok">Correct: ${q.a}</span></div>`).join(""):"<p>Perfect score. Nothing to review.</p>"}
+  <button class="btn" id="again">Take another test</button>`;
+  document.getElementById("again").onclick=intro;
+  window.scrollTo(0,0);
+}
+intro();
+</script>
+</body>
+</html>
