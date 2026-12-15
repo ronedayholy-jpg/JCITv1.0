@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>General Academic Test</title>
-<meta name="claude:search" content="A general academic test with a short version (40 questions) and a long version (100 questions), each timed per question with a simple, clean white design. It has four sections (Science & Technology, Math, Social Studies, Language Arts) with five topics each and five multiple-choice questions per topic. Answer order is shuffled every time. It shows an overall score out of 100 and a score out of 25 for each section.">
+<title>JCIT</title>
+<meta name="claude:search" content="The JCIT, a timed reasoning test taken in one sitting, with five sections: Matrix Reasoning (shape patterns), Number Series, Visual Logic (shape equations), Spatial Reasoning (3D rotation), and Sequence Memory (recalling flashing images). Each has ten questions that get steadily harder, with six multiple-choice answers in shuffled order and a time limit per question. It gives a score out of 10 per section. White background, simple design.">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{background:#fff;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -13,207 +13,301 @@ main{max-width:720px;margin:0 auto;padding:16px}
 h1{font:normal 1.9em Arial,Helvetica,sans-serif;border-bottom:1px solid #a2a9b1;margin:0 0 .5em;padding-bottom:.2em}
 h2{font:normal 1.35em Arial,Helvetica,sans-serif;border-bottom:1px solid #a2a9b1;margin:1em 0 .5em}
 .box{background:#f8f9fa;border:1px solid #a2a9b1;padding:10px 14px;margin:12px 0}
-.opt{display:block;width:100%;text-align:left;background:#f8f9fa;color:#202122;border:1px solid #a2a9b1;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
-.opt:hover{background:#eaecf0}
-.opt.sel{background:#eaf3ff;border-color:#0645ad}
-.btn{background:#f8f9fa;color:#0645ad;border:1px solid #a2a9b1;padding:8px 18px;font:inherit;cursor:pointer;margin-top:8px}
+.btn,.menu{background:#f8f9fa;color:#0645ad;border:1px solid #a2a9b1;padding:8px 18px;font:inherit;cursor:pointer;margin-top:8px}
+.menu{display:block;width:100%;text-align:left;padding:12px 14px;font-weight:bold}
 .btn:disabled{color:#999;cursor:default}
 .meta{color:#54595d;font-size:.85em}
-table{border-collapse:collapse;width:100%}
-th,td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}
-th{background:#eaecf0}
-.score{font-size:2.4em;font-family:Arial,Helvetica,sans-serif}
-details{border:1px solid #a2a9b1;background:#f8f9fa;margin:6px 0}summary{padding:10px 14px;cursor:pointer;font-weight:bold;display:flex;justify-content:space-between}.row{display:flex;justify-content:space-between;padding:7px 14px;border-top:1px solid #a2a9b1;background:#fff}.ok{color:#14866d}.no{color:#d33}.cd{min-height:1.6em;color:#d33;font-weight:bold;font-size:1.4em}
-.rev{margin:10px 0;font-size:.95em}
-</style>
+.mx{display:block;width:100%;max-width:340px;margin:10px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ans{position:relative;padding:4px;background:#f8f9fa;border:1px solid #a2a9b1;cursor:pointer}
+.ans.sel{border:2px solid #0645ad;background:#eaf3ff;padding:3px}
+.ans svg{display:block;width:100%}
+.lab{position:absolute;top:2px;left:6px;font-size:.75em;color:#54595d}
+.score{font-size:2.4em}
+.row{display:flex;justify-content:space-between;padding:6px 12px;border-top:1px solid #a2a9b1}
+.ok{color:#14866d}.no{color:#d33}.cd{min-height:1.6em;color:#d33;font-weight:bold;font-size:1.4em}
+.seq{font-size:1.5em;text-align:center;padding:18px 10px;line-height:1.8}.ans.t{padding:16px 4px;font:1.2em Arial,Helvetica,sans-serif;color:#202122}.ans.v svg{width:64px;margin:6px auto}.eq{display:flex;align-items:center;flex-wrap:wrap;padding:5px 0}.ic{width:36px;height:36px}.op{font-size:1.3em;margin:0 6px}.cd{min-height:1.6em;color:#d33;font-weight:bold;font-size:1.4em}.stage{height:230px;display:flex;align-items:center;justify-content:center;border:1px solid #a2a9b1;background:#f8f9fa;margin:12px 0}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #a2a9b1;padding:8px 12px;text-align:left}th{background:#eaecf0}</style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-// Each line: Topic|Question|Correct answer|5 wrong answers
-const S={
-"Science & Technology":`
-Biology|Which molecule stores genetic information in most living things?|DNA|RNA|ATP|Glucose|Cholesterol|Hemoglobin
-Biology|What process do plants use to make food from sunlight?|Photosynthesis|Cellular respiration|Fermentation|Transpiration|Osmosis|Digestion
-Biology|Which organ filters the blood and produces urine?|Kidney|Liver|Bladder|Spleen|Pancreas|Ureter
-Biology|Which cell structure is the main site of ATP production?|Mitochondrion|Ribosome|Golgi apparatus|Chloroplast|Lysosome|Nucleus
-Biology|Mushrooms belong to which kingdom?|Fungi|Plantae|Animalia|Protista|Bacteria|Archaea
-Chemistry|What is the pH of a neutral solution at 25°C?|7|6|8|0|1|14
-Chemistry|What is the chemical formula for table salt?|NaCl|KCl|NaOH|CaCl2|Na2SO4|NaHCO3
-Chemistry|Which type of bond involves sharing pairs of electrons?|Covalent|Ionic|Metallic|Hydrogen|Van der Waals|Electrostatic
-Chemistry|Which of these is a noble gas?|Argon|Nitrogen|Oxygen|Chlorine|Hydrogen|Fluorine
-Chemistry|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon|Nitrogen|Iron
-Physics|What is the SI unit of force?|Newton|Joule|Watt|Pascal|Dyne|Kilogram
-Physics|“An object stays at rest or in constant motion unless a net force acts on it” is which law?|Newton’s first law|Newton’s second law|Newton’s third law|Law of gravitation|Conservation of energy|Hooke’s law
-Physics|What is the approximate acceleration due to gravity at Earth’s surface?|9.8 m/s²|9.8 m/s|8.9 m/s²|19.6 m/s²|6.7 m/s²|1.6 m/s²
-Physics|Sound travels through air as what type of wave?|Longitudinal|Transverse|Electromagnetic|Torsional|Radio|Surface
-Physics|What is the energy of motion called?|Kinetic energy|Potential energy|Thermal energy|Chemical energy|Elastic energy|Nuclear energy
-Computer Science|What does CPU stand for?|Central Processing Unit|Central Program Utility|Computer Processing Unit|Core Processing Unit|Central Processor Utility|Control Processing Unit
-Computer Science|What is the binary number 1010 in decimal?|10|12|8|6|14|1010
-Computer Science|Which data structure works on a last-in, first-out basis?|Stack|Queue|Array|Tree|Heap|Linked list
-Computer Science|What does HTTP stand for?|Hypertext Transfer Protocol|Hypertext Transmission Process|High Transfer Text Protocol|Hyperlink Transfer Protocol|Hypertext Transport Program|Host Transfer Protocol
-Computer Science|Which device keeps data stored even when the power is off?|Solid-state drive|RAM|CPU cache|Processor registers|Graphics card|Motherboard
-Engineering|Which simple machine is a ramp?|Inclined plane|Wedge|Lever|Pulley|Screw|Wheel and axle
-Engineering|Which material is most commonly used to reinforce concrete?|Steel|Aluminum|Copper|Cast iron|Titanium|Brass
-Engineering|What is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Watt|Farad|Henry
-Engineering|Why are triangles used in bridge trusses?|They hold their shape under load|They weigh less than any other shape|They are cheaper to weld|They resist corrosion|They absorb vibration|They stretch under tension
-Engineering|In a lever, what is the fulcrum?|The pivot point|The force applied|The object being moved|The longer arm|The friction point|The stored energy
-`,
-"Math":`
-Arithmetic|What is 12 × 15?|180|170|160|190|182|150
-Arithmetic|What is 3/4 + 1/8?|7/8|4/12|1|5/8|9/8|3/32
-Arithmetic|What is 0.4 × 0.5?|0.2|2|0.02|0.9|0.45|20
-Arithmetic|What is 144 ÷ 9?|16|14|18|15|17|12
-Arithmetic|What is 18% of 250?|45|40|54|36|48|4.5
-Algebra|Solve for x: 2x − 5 = 11|8|3|6|7|16|13
-Algebra|Expand (x + 3)(x − 2).|x² + x − 6|x² − x − 6|x² + 5x − 6|x² + x + 6|x² − 6|x² + 5x + 6
-Algebra|What is the slope of the line y = −3x + 4?|−3|4|3|−4|1/3|−1/3
-Algebra|What are the solutions of x² − 9 = 0?|x = ±3|x = 3|x = 9|x = ±9|x = −3|x = 0 and 3
-Algebra|If f(x) = 2x² + 1, what is f(3)?|19|37|13|18|21|7
-Geometry|What is the area of a triangle with base 10 and height 6?|30|60|16|20|48|36
-Geometry|A right triangle has legs 6 and 8. What is the hypotenuse?|10|14|12|48|100|9
-Geometry|What is the circumference of a circle with diameter 10?|10π|5π|25π|20π|100π|10
-Geometry|What is the volume of a cube with side length 4?|64|16|48|96|12|256
-Geometry|A triangle has angles of 50° and 60°. What is the third angle?|70°|80°|110°|130°|60°|90°
-Basic Trigonometry|What is sin 30°?|1/2|√3/2|√2/2|1|0|1/3
-Basic Trigonometry|What is cos 0°?|1|0|−1|1/2|√2/2|Undefined
-Basic Trigonometry|In a right triangle, sin θ equals which ratio?|Opposite / hypotenuse|Adjacent / hypotenuse|Opposite / adjacent|Hypotenuse / opposite|Adjacent / opposite|Hypotenuse / adjacent
-Basic Trigonometry|What is tan 45°?|1|0|√3|1/2|√3/3|Undefined
-Basic Trigonometry|How many degrees is π radians?|180°|90°|360°|270°|57.3°|3.14°
-Statistics|What is the mean of 4, 8, 6, 10, 12?|8|6|10|7|9|40
-Statistics|What is the mode of 1, 4, 4, 5, 9, 9, 9, 12?|9|4|5|7|6.6|12
-Statistics|What is the probability of rolling a 4 on a fair six-sided die?|1/6|1/4|1/3|4/6|1/2|1/12
-Statistics|What is the probability of getting two heads in two fair coin flips?|1/4|1/2|1/3|3/4|1/8|1/6
-Statistics|What is the range of 7, 15, 3, 22, 10?|19|22|15|12|10|11.4
-`,
-"Social Studies":`
-Geography|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Brisbane|Wellington
-Geography|Which river carries the most water in the world?|Amazon|Nile|Mississippi|Yangtze|Congo|Ganges
-Geography|Which country is the largest by area?|Russia|Canada|China|United States|Brazil|India
-Geography|Which is the largest hot desert in the world?|Sahara|Gobi|Arabian|Kalahari|Atacama|Thar
-Geography|Which strait separates Spain from Morocco?|Strait of Gibraltar|Bosphorus|Strait of Hormuz|Strait of Dover|Strait of Malacca|Bering Strait
-World History|Which civilization built Machu Picchu?|Inca|Maya|Aztec|Olmec|Toltec|Nazca
-World History|In what year did the French Revolution begin?|1789|1776|1799|1815|1804|1848
-World History|Who founded the Mongol Empire?|Genghis Khan|Kublai Khan|Attila|Tamerlane|Ögedei Khan|Saladin
-World History|The Renaissance began in which country?|Italy|France|Greece|Spain|Germany|England
-World History|Which event started World War II in Europe in 1939?|Germany’s invasion of Poland|Attack on Pearl Harbor|Fall of France|Germany’s invasion of Czechoslovakia|Soviet invasion of Finland|Annexation of Austria
-American History|In what year was the Declaration of Independence adopted?|1776|1775|1783|1789|1787|1781
-American History|Who was the principal author of the Declaration of Independence?|Thomas Jefferson|Benjamin Franklin|John Adams|George Washington|Alexander Hamilton|James Madison
-American History|In what year did the U.S. Civil War end?|1865|1861|1863|1867|1877|1860
-American History|Which president issued the Emancipation Proclamation?|Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan|Thomas Jefferson|Theodore Roosevelt
-American History|From which country did the U.S. buy the Louisiana Territory in 1803?|France|Spain|Britain|Mexico|Russia|Netherlands
-Government|How many senators does each U.S. state have?|2|1|3|4|6|100
-Government|Which branch of the U.S. government interprets laws?|Judicial|Legislative|Executive|Federal|Administrative|Regulatory
-Government|Which document is the supreme law of the United States?|The Constitution|The Declaration of Independence|The Bill of Rights|Articles of Confederation|The Federalist Papers|The Magna Carta
-Government|Who has the power to veto a bill passed by Congress?|The President|The Vice President|The Speaker of the House|The Chief Justice|Senate Majority Leader|Secretary of State
-Government|How many justices sit on the U.S. Supreme Court?|9|7|8|11|12|13
-Civics|Which amendment protects freedom of speech?|First|Second|Fourth|Fifth|Tenth|Fourteenth
-Civics|What is the minimum voting age in U.S. federal elections?|18|16|21|17|19|25
-Civics|Which of these is a legal duty of U.S. citizens?|Serving on a jury when called|Voting in every election|Joining a political party|Running for local office|Attending public meetings|Registering with a party
-Civics|Which amendment protects the right to remain silent?|Fifth|First|Fourth|Sixth|Eighth|Fourteenth
-Civics|How many electoral votes are needed to win the presidency?|270|218|269|300|435|538
-`,
-"Language Arts":`
-Spelling|Which spelling is correct?|Necessary|Neccessary|Necesary|Neccesary|Necessery|Necesarry
-Spelling|Which spelling is correct?|Accommodate|Accomodate|Acommodate|Acommodete|Accomodete|Accommadate
-Spelling|Which spelling is correct?|Separate|Seperate|Separete|Seperete|Separat|Sepparate
-Spelling|Which spelling is correct?|Definitely|Definately|Definitly|Defanitely|Definetely|Definatly
-Spelling|Which spelling is correct?|Embarrass|Embarass|Embarrase|Embarras|Embaress|Emmbarass
-Grammar|Choose the correct verb: “Neither of the boys ___ ready.”|is|are|were|be|been|have been
-Grammar|Choose the correct pronoun: “The prize was awarded to Sam and ___.”|me|I|myself|my|mine|we
-Grammar|Choose the correct word: “___ going to the store.”|They’re|Their|There|Theyre|Thier|They’r
-Grammar|Choose the correct word: “___ did you invite to the party?”|Whom|Who|Whose|Who’s|Whomever|Whoever
-Grammar|Identify the verb in: “The dog quickly ran home.”|ran|quickly|dog|home|The|quickly ran
-Vocabulary|Which word is closest in meaning to “meticulous”?|Thorough|Hasty|Rigid|Stubborn|Frugal|Elaborate
-Vocabulary|What does “ubiquitous” mean?|Found everywhere|Extremely rare|Deeply hidden|Very old|Highly poisonous|Easily broken
-Vocabulary|What does “eloquent” mean?|Expressing ideas fluently and persuasively|Speaking very loudly|Dressing elegantly|Remaining silent|Talking too much|Being highly educated
-Vocabulary|Which word is closest in meaning to “candid”?|Honest|Cheerful|Secretive|Polite|Naïve|Careless
-Vocabulary|What does “pragmatic” mean?|Practical|Idealistic|Dogmatic|Pessimistic|Theoretical|Emotional
-Reading Comprehension|“Maya packed an umbrella, a raincoat, and boots, though the sky was clear.” What can you infer?|She thought the weather might turn rainy|She was going swimming|She was afraid of the sun|She had no other clothes|She disliked clear skies|She was moving away
-Reading Comprehension|“The library was silent except for the soft turning of pages and a ticking clock.” The mood is best described as:|Calm|Tense|Gloomy|Chaotic|Eager|Mysterious
-Reading Comprehension|“Despite months of training, Leo missed the finish by one second. He smiled, shook the winner’s hand, and began planning next year’s race.” Which trait best describes Leo?|Resilient|Indifferent|Competitive|Arrogant|Careless|Jealous
-Reading Comprehension|“Bees pollinate flowers while collecting nectar. Without bees, many crops would produce less food.” What is the main idea?|Bees are important to food production|Bees make honey|Flowers need nectar|Crops grow without help|Nectar is valuable|Farmers depend on flowers
-Reading Comprehension|A passage lists the steps for changing a bike tire. What is the author’s main purpose?|To instruct|To entertain|To persuade|To describe a person|To tell a story|To compare two things
-Literature|Who wrote Romeo and Juliet?|William Shakespeare|Christopher Marlowe|Charles Dickens|Geoffrey Chaucer|John Milton|Ben Jonson
-Literature|Who wrote To Kill a Mockingbird?|Harper Lee|Truman Capote|Mark Twain|F. Scott Fitzgerald|John Steinbeck|Toni Morrison
-Literature|Who narrates The Great Gatsby?|Nick Carraway|Jay Gatsby|Tom Buchanan|George Wilson|Meyer Wolfsheim|Daisy Buchanan
-Literature|Who is the hero of Homer’s Odyssey?|Odysseus|Achilles|Hector|Aeneas|Perseus|Jason
-Literature|Who wrote Moby-Dick?|Herman Melville|Nathaniel Hawthorne|Mark Twain|Edgar Allan Poe|Jack London|Walt Whitman
-`};
-const NAMES=Object.keys(S);
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const app=document.getElementById("app");
-const LIMIT=120;
-let qs,i,picks,timedOut,timer,mode,N;
 
-function start(m){
-  mode=m;qs=[];i=0;picks=[];timedOut=[];
-  NAMES.forEach(n=>{
-    const items=S[n].trim().split("\n").map(l=>{const p=l.split("|");return{sec:n,sub:p[0],q:p[1],a:p[2],opts:shuffle(p.slice(2))}});
-    if(m==="short"){
-      const by={};items.forEach(x=>(by[x.sub]=by[x.sub]||[]).push(x));
-      Object.values(by).forEach(g=>qs.push(...shuffle(g).slice(0,2)));
-    }else qs.push(...items);
-  });
-  qs=shuffle(qs);N=qs.length;show();
+const SH=['c','s','t','d','h'],COL=['#fff','#b8bcc2','#202122'],SC=[.62,.8,1];
+const POS={1:[[50,50]],2:[[32,50],[68,50]],3:[[50,30],[32,66],[68,66]],4:[[32,32],[68,32],[32,68],[68,68]],5:[[30,30],[70,30],[30,70],[70,70],[50,50]]};
+const RAD=[0,32,17,15,15,11];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const D=c=>({sh:null,n:1,sz:2,f:0,rot:0,in:null,inf:2,...c});
+const poly=(a,r)=>a.map(t=>(r*Math.cos(t*Math.PI/180)).toFixed(1)+","+(r*Math.sin(t*Math.PI/180)).toFixed(1)).join(" ");
+function shp(s,r,f){
+  const st=`fill="${COL[f]}" stroke="#202122" stroke-width="2" stroke-linejoin="round"`;
+  if(s==="c")return `<circle r="${r}" ${st}/>`;
+  if(s==="s")return `<rect x="${-.8*r}" y="${-.8*r}" width="${1.6*r}" height="${1.6*r}" ${st}/>`;
+  const A={t:[-90,30,150],d:[-90,0,90,180],h:[0,60,120,180,240,300],p:[-90,-18,54,126,198]}[s];
+  return `<polygon points="${poly(A,r)}" ${st}/>`;
 }
+function cellG(c){
+  c=D(c);let g="";
+  if(c.sh){const r=RAD[c.n]*SC[c.sz];POS[c.n].forEach(([x,y])=>g+=`<g transform="translate(${x} ${y}) rotate(${c.rot})">${shp(c.sh,r,c.f)}</g>`)}
+  if(c.in)g+=`<g transform="translate(50 50)">${shp(c.in,c.sh?10:15,c.inf)}</g>`;
+  return g;
+}
+function matrixSVG(p){
+  let s=`<svg viewBox="0 0 300 300" class="mx">`;
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    const last=r==2&&c==2;
+    s+=`<g transform="translate(${c*100} ${r*100})"><rect width="100" height="100" fill="${last?'#f8f9fa':'#fff'}" stroke="#a2a9b1"/>`+(last?`<text x="50" y="66" text-anchor="middle" font-size="48" fill="#72777d" font-family="Arial">?</text>`:cellG(p.cell(r,c)))+`</g>`;
+  }
+  return s+`<rect width="300" height="300" fill="none" stroke="#54595d" stroke-width="2"/></svg>`;
+}
+// Each puzzle: cell(row,col) gives the rule; the answer is always cell(2,2).
+const PZ=[
+{cell:(r,c)=>({sh:'cst'[c]}),keys:['sh','f','n','sz'],combo:0},
+{cell:(r,c)=>({sh:'cst'[c],f:r}),keys:['sh','f','n','sz'],combo:0},
+{cell:(r,c)=>({sh:'cst'[r],n:c+1}),keys:['sh','n','f','sz'],combo:0},
+{cell:(r,c)=>({sh:'cst'[(r+c)%3],f:c}),keys:['sh','f','n','sz'],combo:0},
+{cell:(r,c)=>({sh:'t',n:r+1,rot:45*c,f:1}),keys:['n','rot','f','sh'],rd:[45,-45,90,135,-90],combo:0},
+{cell:(r,c)=>{const O='cst'[r],I='dhc'[r];return c==0?{sh:O}:c==1?{in:I}:{sh:O,in:I}},keys:['sh','in','f','inf'],combo:0},
+{cell:(r,c)=>({sh:'sth'[r],n:c+1,f:(r+c)%3}),keys:['sh','n','f','sz'],combo:1},
+{cell:(r,c)=>{const N=[[1,2,3],[2,1,3],[2,2,4]];return{sh:'tsd'[r],n:N[r][c],f:r}},keys:['n','sh','f','sz'],combo:1},
+{cell:(r,c)=>({sh:'cst'[(r+c)%3],in:'sdc'[(r+2*c)%3],f:c,inf:2-c}),keys:['sh','in','f','inf'],combo:1},
+{cell:(r,c)=>{const F0=[2,1,0],F1=[1,1,2],f2=Math.abs(F0[r]-F1[r]);return{sh:'tsh'[(r+2*c)%3],n:1+(r+c)%3,f:[F0[r],F1[r],f2][c],rot:20*(r+c),sz:(2*r+c)%3}},keys:['sh','n','f','rot','sz'],rd:[20,-20,40,-40,60],combo:2}
+];
+const PER={c:1,s:90,d:90,t:120,h:60};
+const canon=c=>JSON.stringify([c.sh,c.n,c.sz,c.f,c.sh?(PER[c.sh]==1?0:((c.rot%PER[c.sh])+PER[c.sh])%PER[c.sh]):0,c.in,c.in?c.inf:0]);
+function make(p){
+  const a=D(p.cell(2,2)),seen=new Set([canon(a)]),out=[],rd=p.rd||[45,-45,90],by={},C=[];
+  p.keys.forEach(k=>{
+    const vals=k=='sh'||k=='in'?SH:k=='n'?[1,2,3,4,5]:k=='f'||k=='inf'||k=='sz'?[0,1,2]:rd.map(d=>a.rot+d);
+    vals.forEach(v=>{if(v!==a[k]){const e=[k,{...a,[k]:v}];C.push(e);(by[k]=by[k]||[]).push(e)}});
+  });
+  const add=m=>{const z=canon(m);if(!seen.has(z)){seen.add(z);out.push(m);return true}return false};
+  Object.values(by).forEach(l=>shuffle(l));
+  const singles=limit=>{let go=true;while(out.length<limit&&go){go=false;for(const k of shuffle(Object.keys(by))){if(out.length>=limit)break;if(by[k].length){go=true;add(by[k].pop()[1])}}}};
+  singles(5-(p.combo||0));
+  for(let t=0;t<300&&out.length<5;t++){const x=C[Math.floor(Math.random()*C.length)],y=C[Math.floor(Math.random()*C.length)];if(x[0]!==y[0])add({...x[1],[y[0]]:y[1][y[0]]})}
+  Object.keys(by).forEach(k=>{});singles(5);
+  return {p,opts:shuffle([{c:a,ok:1},...out.map(c=>({c,ok:0}))])};
+}
+const fib=n=>{let a=1,b=1;for(let i=3;i<=n;i++)[a,b]=[b,a+b];return b};
+const rec=(a0,st)=>n=>{let a=a0;for(let i=2;i<=n;i++)a=st(a,i);return a};
+// Number series: [rule, terms shown, five tempting wrong answers]; the answer is the next term.
+const G=[
+[n=>2*n,5,[11,13,14,16,9]],
+[n=>3*2**(n-1),5,[72,84,60,192,90]],
+[n=>n*n,5,[30,35,34,49,32]],
+[n=>2+n*(n-1)/2,5,[16,18,20,15,19]],
+[fib,6,[11,12,14,15,16]],
+[n=>n*(n+1),6,[54,52,58,60,49]],
+[n=>n%2?3*2**((n-1)/2):10*2**((n-2)/2),6,[80,48,21,18,26]],
+[n=>3+2**(n-1),6,[51,59,65,71,99]],
+[rec(2,(a,i)=>i%2?a*2:a+1),7,[60,32,33,45,62]],
+[rec(1,(a,i)=>2*a+i),6,[246,248,240,184,255]]
+];
+const makeN=([f,L,w])=>({seq:Array.from({length:L},(_,k)=>f(k+1)),opts:shuffle([{v:f(L+1),ok:1},...w.map(v=>({v,ok:0}))])});
+// Visual logic: eq = equations (letters are shapes), q = [added, subtracted], ans = letter of the answer shape.
+const SH6=['c','s','t','d','h','p'],LET='abcdef';
+const VP=[
+{eq:["aa=b","ab=c"],q:["ba",""],ans:"c"},
+{eq:["ab=c","cc=d"],q:["c","a"],ans:"b"},
+{eq:["aa=b","bb=c","ba=d"],q:["c","a"],ans:"d"},
+{eq:["ab=c","cb=d","bb=e","ce=f"],q:["d","a"],ans:"e"},
+{eq:["aab=c","bba=d","ab=e","eee=f"],q:["cd",""],ans:"f"},
+{eq:["ab=c","cc=d","ca=e"],q:["d","b"],ans:"e"},
+{eq:["ab=c","cc=da","cbb=e","ea=f"],q:["db",""],ans:"e"},
+{eq:["aaa=bb","ab=c","cb=e","bb=d","ea=f"],q:["aaaa",""],ans:"e"},
+{eq:["aaa=bb","bbb=ac","ca=d","db=e","ea=f"],q:["cc",""],ans:"f"},
+{eq:["aaa=bb","bbbb=caa","ca=d","db=e","eb=f"],q:["f","c"],ans:"c"}
+];
+const makeV=p=>{const perm=shuffle(SH6);return{p,perm,opts:shuffle([...LET].map((l,i)=>({s:perm[i],ok:l==p.ans?1:0})))}};
+const ic=s=>`<svg class="ic" viewBox="-20 -20 40 40">${shp(s,15,1)}</svg>`;
+const terms=(q,s)=>[...s].map(l=>ic(q.perm[LET.indexOf(l)])).join('<span class="op">+</span>');
+const vStem=q=>`<div class="box">${q.p.eq.map(e=>{const[l,r]=e.split("=");return `<div class="eq">${terms(q,l)}<span class="op">=</span>${terms(q,r)}</div>`}).join("")}<hr style="border:0;border-top:1px solid #a2a9b1;margin:8px 0"><div class="eq">${terms(q,q.p.q[0])}${q.p.q[1]?`<span class="op">−</span>${terms(q,q.p.q[1])}`:""}<span class="op">=</span><b style="font-size:1.6em">?</b></div></div>`;
+const TESTS=[
+{name:"Matrix Reasoning",lim:30,desc:"Complete the pattern in the grid of shapes.",instr:"Choose the piece that completes the pattern.",cols:3,cls:"",build:()=>PZ.map(make),stem:q=>matrixSVG(q.p),opt:o=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/>${cellG(o.c)}</svg>`},
+{name:"Number Series",lim:30,desc:"Find the number that comes next.",instr:"Choose the number that comes next in the series.",cols:2,cls:"t",build:()=>G.map(makeN),stem:q=>`<div class="box seq">${q.seq.join(", ")}, <b>?</b></div>`,opt:o=>o.v},
+{name:"Visual Logic",lim:90,desc:"Work out what the shapes are worth.",instr:"Each shape stands for a different positive whole number. Choose the shape that completes the last line.",cols:3,cls:"v",build:()=>VP.map(makeV),stem:vStem,opt:o=>`<svg viewBox="-20 -20 40 40">${shp(o.s,15,1)}</svg>`}
+];
+// ---- Spatial reasoning: 3D rotation of cube figures ----
+const RM=(()=>{
+  const mul=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j]));
+  const Rx=[[1,0,0],[0,0,-1],[0,1,0]],Rz=[[0,-1,0],[1,0,0],[0,0,1]],Ry=[[0,0,1],[0,1,0],[-1,0,0]];
+  const I=[[1,0,0],[0,1,0],[0,0,1]],key=m=>m.flat().join();
+  const all=new Map([[key(I),I]]);let fr=[I];
+  while(fr.length){const nx=[];fr.forEach(m=>[Rx,Rz].forEach(g=>{const n=mul(g,m);if(!all.has(key(n))){all.set(key(n),n);nx.push(n)}}));fr=nx}
+  const pw=R=>{const o=[];let m=R;for(let i=0;i<3;i++){o.push(m);m=mul(R,m)}return o};
+  return{all:[...all.values()],axes:{x:pw(Rx),y:pw(Ry),z:pw(Rz)}};
+})();
+const DIRS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rot=(S,m)=>S.map(p=>[0,1,2].map(i=>m[i][0]*p[0]+m[i][1]*p[1]+m[i][2]*p[2]));
+const norm=S=>{const mn=[0,1,2].map(i=>Math.min(...S.map(p=>p[i])));return S.map(p=>p.map((v,i)=>v-mn[i])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])};
+const skey=S=>JSON.stringify(norm(S));
+const scanon=S=>RM.all.map(m=>skey(rot(S,m))).sort()[0];
+const mirror=S=>S.map(p=>[-p[0],p[1],p[2]]);
+const has=(S,n)=>S.some(p=>p[0]==n[0]&&p[1]==n[1]&&p[2]==n[2]);
+const conn=S=>{const seen=[S[0]],q=[S[0]];while(q.length){const c=q.pop();DIRS.forEach(d=>{const f=S.find(p=>p[0]==c[0]+d[0]&&p[1]==c[1]+d[1]&&p[2]==c[2]+d[2]);if(f&&!seen.includes(f)){seen.push(f);q.push(f)}})}return seen.length==S.length};
+const adds=S=>{const o=[];S.forEach(c=>DIRS.forEach(d=>{const n=[c[0]+d[0],c[1]+d[1],c[2]+d[2]];if(!has(S,n)&&!has(o,n))o.push(n)}));return o};
+const rems=S=>S.filter((c,i)=>S.length>3&&conn(S.filter((_,j)=>j!=i)));
+const mAdd=S=>[...S,pick(adds(S))];
+const mRem=S=>{const r=pick(rems(S));return S.filter(c=>c!==r)};
+const mMove=S=>{const r=pick(rems(S));if(!r)return S;const U=S.filter(c=>c!==r);let n,g=0;do{n=pick(adds(U))}while(n[0]==r[0]&&n[1]==r[1]&&n[2]==r[2]&&g++<20);return[...U,n]};
+const iso=(x,y,z)=>[(x-y)*.866,(x+y)*.5-z];
+const proj=S=>{const P=[];S.forEach(c=>{for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let d=0;d<2;d++)P.push(iso(c[0]+a,c[1]+b,c[2]+d))});const X=P.map(p=>p[0]),Y=P.map(p=>p[1]);return[Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y)]};
+function figSVG(S,s,st){
+  const b=proj(S),ox=100-(b[0]+b[1])/2*s,oy=100-(b[2]+b[3])/2*s;
+  const pt=(x,y,z)=>{const q=iso(x,y,z);return(q[0]*s+ox).toFixed(1)+","+(q[1]*s+oy).toFixed(1)};
+  let g="";
+  [...S].sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])).forEach(([x,y,z])=>{
+    g+=`<polygon points="${pt(x,y,z+1)} ${pt(x+1,y,z+1)} ${pt(x+1,y+1,z+1)} ${pt(x,y+1,z+1)}" fill="#e6eaf0"/>`;
+    g+=`<polygon points="${pt(x+1,y,z)} ${pt(x+1,y+1,z)} ${pt(x+1,y+1,z+1)} ${pt(x+1,y,z+1)}" fill="#aab3bf"/>`;
+    g+=`<polygon points="${pt(x,y+1,z)} ${pt(x+1,y+1,z)} ${pt(x+1,y+1,z+1)} ${pt(x,y+1,z+1)}" fill="#7d8896"/>`;
+  });
+  return `<svg viewBox="0 0 200 200" style="display:block;width:100%;${st||""}"><g stroke="#202122" stroke-width="1.2" stroke-linejoin="round">${g}</g></svg>`;
+}
+// b = base figure, r = how far the correct answer is turned, d = how the five wrong answers are made
+// (add/rem/move a cube, mir = mirror image, mm = mirror image with one cube moved)
+const SP=[
+{b:[[0,0,0],[1,0,0],[1,1,0],[1,1,1]],r:"z",d:{add:3,rem:2}},
+{b:[[0,0,0],[1,0,0],[1,1,0],[1,1,1],[2,1,1]],r:"z",d:{add:2,rem:1,move:2}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[1,1,0],[1,1,1]],r:"axis",d:{move:4,add:1}},
+{b:[[0,0,0],[1,0,0],[1,1,0],[1,2,0],[1,2,1],[2,2,1]],r:"all",d:{move:5}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[2,1,0],[2,1,1],[2,1,2]],r:"all",d:{mir:1,move:4}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[2,1,0],[2,2,0],[2,2,1],[1,2,1]],r:"all",d:{mir:1,move:4}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[2,1,0],[2,2,0],[2,2,1],[2,2,2],[0,1,0]],r:"all",d:{mir:1,mm:1,move:3}},
+{b:[[0,0,0],[0,0,1],[0,0,2],[1,0,2],[2,0,2],[2,1,2],[2,2,2],[2,2,1]],r:"all",d:{mir:1,mm:1,move:3}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[3,1,0],[3,1,1],[3,1,2],[2,1,2],[2,1,3]],r:"all",d:{mir:1,mm:2,move:2}},
+{b:[[0,0,0],[1,0,0],[2,0,0],[2,1,0],[2,2,0],[2,2,1],[1,2,1],[0,2,1],[0,2,2],[1,0,1]],r:"all",d:{mir:1,mm:2,move:2}}
+];
+function makeSp(cf){
+  const base=cf.b,seen=new Set([scanon(base)]),ds=[];
+  const F={add:mAdd,rem:mRem,move:mMove,mir:mirror,mm:S=>mMove(mirror(S))};
+  const tryAdd=k=>{for(let t=0;t<150;t++){const S=F[k](base);const c=scanon(S);if(!seen.has(c)&&conn(S)){seen.add(c);ds.push(S);return}}};
+  Object.entries(cf.d).forEach(([k,n])=>{for(let i=0;i<n;i++)tryAdd(k)});
+  for(let g=0;ds.length<5&&g<300;g++)tryAdd("move");
+  const I=RM.all[0],pool=cf.r=="z"?RM.axes.z:cf.r=="axis"?[...RM.axes.x,...RM.axes.y,...RM.axes.z]:RM.all;
+  const dpool=cf.r=="all"?RM.all:[I,...pool];
+  const ref=cf.r=="all"?rot(base,pick(RM.all)):base;
+  let ans;for(let t=0;t<60;t++){ans=rot(base,pick(pool));if(skey(ans)!==skey(ref))break}
+  const all=[ans,...ds.map(S=>rot(S,pick(dpool)))];
+  let mw=1,mh=1;[ref,...all].forEach(S=>{const b=proj(S);mw=Math.max(mw,b[1]-b[0]);mh=Math.max(mh,b[3]-b[2])});
+  const s=Math.min(26,170/mw,170/mh);
+  return{ref,s,opts:shuffle(all.map((S,i)=>({S,s,ok:i==0?1:0})))};
+}
+TESTS.push({name:"Spatial Reasoning",lim:60,desc:"Match 3D figures after they are turned.",instr:"The figure on top is shown from one angle. Choose the option that is the same figure turned to a different angle. Mirror images and changed figures do not count.",cols:3,cls:"",build:()=>SP.map(makeSp),stem:q=>`<div class="box" style="text-align:center"><div class="meta">Reference figure</div>${figSVG(q.ref,q.s,"max-width:240px;margin:0 auto")}</div>`,opt:o=>figSVG(o.S,o.s)});
+// ---- Memory: watch a repeating cycle of pictograms, then pick the one you saw ----
+["#d33","#2f6fd0","#14866d","#e8a317","#8a4fbf","#202122"].forEach(c=>COL.push(c));
+const pic=p=>`<svg viewBox="-20 -20 40 40" style="display:block;width:100%">${shp(SH6[p[0]],15,3+p[1])}${p[2]?'<circle r="4" fill="#fff" stroke="#202122" stroke-width="1.5"/>':""}</svg>`;
+// [images in the cycle, ms per image, number of loops, wrong answers that are near-copies of shown images]
+const MP=[[2,1200,3,0],[3,1000,3,1],[3,800,4,2],[4,700,4,3],[4,550,5,4],[5,450,5,4],[6,380,5,5],[6,300,6,5],[7,250,6,5],[8,200,6,5]];
+function makeM([n,ms,loops,sim]){
+  const all=[];for(let a=0;a<6;a++)for(let b=0;b<6;b++)for(let m=0;m<2;m++)all.push([a,b,m]);
+  const shown=shuffle(all).slice(0,n),seen=new Set(shown.map(p=>p.join())),ds=[];
+  const add=p=>{const k=p.join();if(seen.has(k))return false;seen.add(k);ds.push(p);return true};
+  for(let i=0;i<sim;i++)for(let t=0;t<60;t++){const b=[...pick(shown)],j=Math.floor(Math.random()*3);b[j]=j==2?1-b[2]:(b[j]+1+Math.floor(Math.random()*5))%6;if(add(b))break}
+  while(ds.length<5)add(pick(all));
+  const seq=[];for(let l=0;l<loops;l++)seq.push(...shown);
+  return{seq,ms,opts:shuffle([{p:pick(shown),ok:1},...ds.map(p=>({p,ok:0}))])};
+}
+function memIntro(q){
+  clearInterval(timer);
+  app.innerHTML=`<h1>${T.name}</h1>
+  <p class="meta">Question ${qi+1} of 10</p>
+  <div class="box">${qi?"Press Start when you are ready.":"Watch the images. They repeat in a cycle. When they stop, pick the image you saw. You will have 15 seconds to answer."}</div>
+  <button class="btn" id="st">Start</button>`;
+  document.getElementById("st").onclick=()=>{
+    app.innerHTML=`<h1>${T.name}</h1><p class="meta">Question ${qi+1} of 10</p><div class="stage"><div id="stg" style="width:160px"></div></div>`;
+    const stg=document.getElementById("stg");let k=0;
+    const tick=()=>{if(k>=q.seq.length){clearInterval(timer);q.done=true;show();return}stg.innerHTML=pic(q.seq[k++])};
+    tick();timer=setInterval(tick,q.ms);
+  };
+  window.scrollTo(0,0);
+}
+TESTS.push({name:"Sequence Memory",lim:15,mem:1,desc:"Watch the cycling images, then pick the one you saw.",instr:"Which of these images did you see in the cycle?",cols:3,cls:"v",build:()=>MP.map(makeM),stem:()=>"",opt:o=>pic(o.p)});
+const app=document.getElementById("app");
+const ORDER=["Matrix Reasoning","Number Series","Spatial Reasoning","Visual Logic","Sequence Memory"];
+const SEC=ORDER.map(n=>TESTS.find(t=>t.name==n));
+const INTRO={
+"Matrix Reasoning":"Each puzzle is a 3×3 grid of shapes with the bottom-right piece missing. Look for the rules that connect the shapes across the rows and down the columns, then choose the piece that completes the grid.",
+"Number Series":"Each question shows a series of numbers that follows a rule. Work out the rule and choose the number that comes next.",
+"Spatial Reasoning":"Each question shows a 3D figure made of cubes. Choose the option that is the same figure turned to a different angle. Mirror images and figures with a changed cube do not match.",
+"Visual Logic":"Each shape stands for a different positive whole number. Use the equations to work out what the shapes are worth, then choose the shape that completes the last line.",
+"Sequence Memory":"A loop of pictograms flashes one at a time and repeats. The loops get longer and faster. When a loop ends, choose the image you saw. You have 15 seconds to answer, and you press Start for each question."
+};
+const MEASURES={
+"Matrix Reasoning":"pattern recognition and rule finding",
+"Number Series":"numerical reasoning and rule finding",
+"Spatial Reasoning":"3D visualization and mental rotation",
+"Visual Logic":"logical deduction with symbols",
+"Sequence Memory":"short-term visual memory and attention"
+};
+const scaled=r=>Math.max(0,r-1);
+const label=s=>s>=9?"Exceptional":s>=7?"Very strong":s>=5?"Good":s>=3?"Fair":s>=1?"Developing":"Not yet demonstrated";
+let T,Q,qi,picks,to,timer,si,RES;
+function start(){si=0;RES=[];intro()}
 function intro(){
   clearInterval(timer);
-  app.innerHTML=`<h1>General Academic Test</h1>
-  <div class="box">Choose a test. Each has four sections: Science &amp; Technology, Math, Social Studies, and Language Arts. Every question is multiple choice with six answers and only one is correct. Questions and answers are shuffled each time.<br><br>You have 2 minutes per question. A question left unanswered when time runs out is marked wrong.</div>
-  <button class="opt" id="short"><b>Short test</b><br>40 questions: 10 per section, 2 per topic</button>
-  <button class="opt" id="long"><b>Long test</b><br>100 questions: 25 per section, 5 per topic</button>`;
-  document.getElementById("short").onclick=()=>start("short");
-  document.getElementById("long").onclick=()=>start("long");
+  const t=SEC[si];
+  app.innerHTML=`<h1>JCIT</h1>
+  <p class="meta" style="margin:-6px 0 12px">v.1.0</p>
+  ${si==0?`<div class="box">This test has 5 sections of 10 questions each. Every question has six answers and only one is correct. Each question has a time limit, and an unanswered question counts as wrong. At the end you get a scaled score and an evaluation for each section.</div>`:""}
+  <h2>Section ${si+1} of 5: ${t.name}</h2>
+  <div class="box">${INTRO[t.name]}<br><br><span class="meta">10 questions · ${t.mem?"15 seconds to answer each one":t.lim+" seconds per question"}</span></div>
+  <button class="btn" id="go">${si==0?"Start test":"Start section"}</button>`;
+  document.getElementById("go").onclick=()=>{T=t;Q=t.build();qi=0;picks=[];to=[];show()};
+  window.scrollTo(0,0);
 }
-function advance(){i++;i<N?show():results()}
 function show(){
   clearInterval(timer);
-  const q=qs[i];
-  app.innerHTML=`<h1>General Academic Test</h1>
-  <p class="meta">Question ${i+1} of ${N}</p>
+  const q=Q[qi];
+  if(T.mem&&!q.done)return memIntro(q);
+  app.innerHTML=`<h1>${T.name}</h1>
+  <p class="meta">Section ${si+1} of 5 · Question ${qi+1} of 10</p>
   <div class="cd" id="cd"></div>
-  <h2>${q.sec} – ${q.sub}</h2>
-  <div class="box"><b>${q.q}</b></div>
-  <div id="opts"></div>
-  <button class="btn" id="next" disabled>${i===N-1?"Finish":"Next"}</button>`;
-  const box=document.getElementById("opts"),next=document.getElementById("next"),cd=document.getElementById("cd");
+  ${qi==0?`<div class="box">${T.instr}</div>`:""}
+  ${T.stem(q)}
+  <div class="grid" id="g" style="grid-template-columns:repeat(${T.cols},1fr)"></div>
+  <button class="btn" id="next" disabled>${qi==9?(si==4?"Finish test":"Finish section"):"Next"}</button>`;
+  const g=document.getElementById("g"),nx=document.getElementById("next"),cd=document.getElementById("cd");
   q.opts.forEach((o,k)=>{
-    const b=document.createElement("button");
-    b.className="opt";b.textContent=String.fromCharCode(65+k)+". "+o;
-    b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");picks[i]=o;next.disabled=false};
-    box.appendChild(b);
+    const b=document.createElement("button");b.className="ans "+T.cls;
+    b.innerHTML=`<span class="lab">${"ABCDEF"[k]}</span>${T.opt(o)}`;
+    b.onclick=()=>{[...g.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");picks[qi]=o.ok;nx.disabled=false};
+    g.appendChild(b);
   });
-  next.onclick=()=>{clearInterval(timer);advance()};
-  const end=Date.now()+LIMIT*1000;
+  const go=()=>{clearInterval(timer);qi++;qi<10?show():endSection()};
+  nx.onclick=go;
+  const end=Date.now()+T.lim*1000;
   timer=setInterval(()=>{
     const r=end-Date.now();
-    if(r<=0){clearInterval(timer);if(picks[i]===undefined)timedOut[i]=true;advance();return}
-    if(r<=5000)cd.textContent=Math.ceil(r/1000);
+    if(r<=0){if(picks[qi]===undefined){picks[qi]=0;to[qi]=true}go();return}
+    if(r<=5000){const n=Math.ceil(r/1000);cd.textContent=n+(n==1?" second":" seconds")+" left!"}
   },200);
   window.scrollTo(0,0);
 }
+function endSection(){
+  RES[si]={raw:picks.reduce((a,b)=>a+b,0),out:to.filter(Boolean).length};
+  si++;si<5?intro():results();
+}
 function results(){
   clearInterval(timer);
-  const per=mode==="short"?10:25,tp=mode==="short"?2:5;
-  const sub={},ss={};
-  NAMES.forEach(n=>{sub[n]=0;ss[n]={};S[n].trim().split("\n").forEach(l=>{ss[n][l.split("|")[0]]=0})});
-  let total=0;
-  qs.forEach((q,k)=>{if(picks[k]===q.a){total++;sub[q.sec]++;ss[q.sec][q.sub]++}});
-  const wrong=qs.map((q,k)=>[q,k]).filter(([q,k])=>picks[k]!==q.a);
+  const sc=RES.map(r=>scaled(r.raw)),tot=sc.reduce((a,b)=>a+b,0),raw=RES.reduce((a,r)=>a+r.raw,0);
   app.innerHTML=`<h1>Results</h1>
-  <p class="meta">${mode==="short"?"Short test":"Long test"}</p>
-  <div class="box"><div class="score">${total}/${N}</div><div class="meta">Overall score</div></div>
+  <table>
+  <tr><td>Scaled Score</td><td><b>${tot}</b></td></tr>
+  <tr><td>Raw Score</td><td><b>${raw}/50</b></td></tr>
+  </table>
+  <p><b>Scaled Score</b> is your score out of 45. Each section’s raw score is reduced by 1 point (never below 0) to account for lucky guesses, and the five section results are added together.</p>
+  <p><b>Raw Score</b> is the number of questions you answered correctly out of 50.</p>
   <h2>Section scores</h2>
-  <p class="meta">Tap a section to see its topic scores.</p>
-  ${NAMES.map(n=>`<details><summary><span>▾ ${n}</span><span>${sub[n]}/${per}</span></summary>${Object.keys(ss[n]).map(t=>`<div class="row"><span>${t}</span><span>${ss[n][t]}/${tp}</span></div>`).join("")}</details>`).join("")}
-  <h2>Missed questions (${wrong.length})</h2>
-  ${wrong.length?wrong.map(([q,k])=>`<div class="rev"><span class="meta">${q.sec} – ${q.sub}</span><br><b>${q.q}</b><br>${timedOut[k]?'<span class="no">Out of time</span>':'<span class="no">Your answer: '+picks[k]+'</span>'}<br><span class="ok">Correct: ${q.a}</span></div>`).join(""):"<p>Perfect score. Nothing to review.</p>"}
-  <button class="btn" id="again">Take another test</button>`;
-  document.getElementById("again").onclick=intro;
+  <table>
+  <tr><th>Section</th><th>Scaled</th><th>Raw</th></tr>
+  ${SEC.map((t,i)=>`<tr><td>${t.name}</td><td>${sc[i]}</td><td>${RES[i].raw}/10</td></tr>`).join("")}
+  </table>
+  <button class="btn" id="again">Take the test again</button>`;
+  document.getElementById("again").onclick=start;
   window.scrollTo(0,0);
 }
-intro();
+start();
 </script>
 </body>
 </html>
