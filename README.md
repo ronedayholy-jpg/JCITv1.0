@@ -1,1 +1,1 @@
-# General-Academic-Test
+# JCITv1.0
